@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/feeling.dart';
 import '../providers/mood_controller.dart';
 import '../screens/calm_screen.dart';
 import '../screens/feel_screen.dart';
@@ -19,8 +20,7 @@ class ColorSenseApp extends StatefulWidget {
 }
 
 class _ColorSenseAppState extends State<ColorSenseApp> {
-  late final MoodController _controller =
-      widget.controller ?? MoodController();
+  late final MoodController _controller = widget.controller ?? MoodController();
   ThemeMode _themeMode = ThemeMode.system;
 
   @override
@@ -75,15 +75,24 @@ class ColorSenseShell extends StatefulWidget {
 
 class _ColorSenseShellState extends State<ColorSenseShell> {
   int _index = 0;
+  Feeling _feeling = Feeling.joy;
 
   void _openStories() => setState(() => _index = 1);
+  void _openCalm() => setState(() => _index = 2);
 
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      FeelScreen(onOpenStory: _openStories),
-      const StoryScreen(),
-      const CalmScreen(),
+      FeelScreen(
+        onOpenStory: _openStories,
+        onFeelingPicked: (feeling) => setState(() => _feeling = feeling),
+      ),
+      StoryScreen(
+        feeling: _feeling,
+        onFeelingChanged: (feeling) => setState(() => _feeling = feeling),
+        onOpenCalm: _openCalm,
+      ),
+      CalmScreen(feeling: _feeling),
       ParentScreen(
         themeMode: widget.themeMode,
         onThemeModeChanged: widget.onThemeModeChanged,
@@ -98,7 +107,7 @@ class _ColorSenseShellState extends State<ColorSenseShell> {
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 600),
-                child: IndexedStack(index: _index, children: screens),
+                child: screens[_index],
               ),
             ),
           ),

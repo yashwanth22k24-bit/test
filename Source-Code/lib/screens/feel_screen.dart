@@ -6,9 +6,10 @@ import '../widgets/feeling_bubble.dart';
 
 /// Colour-picker home screen where the child logs how they feel.
 class FeelScreen extends StatefulWidget {
-  const FeelScreen({super.key, this.onOpenStory});
+  const FeelScreen({super.key, this.onOpenStory, this.onFeelingPicked});
 
   final VoidCallback? onOpenStory;
+  final ValueChanged<Feeling>? onFeelingPicked;
 
   @override
   State<FeelScreen> createState() => _FeelScreenState();
@@ -21,6 +22,7 @@ class _FeelScreenState extends State<FeelScreen> {
   Future<void> _pick(Feeling feeling) async {
     final controller = MoodController.of(context);
     await controller.addEntry(feeling);
+    widget.onFeelingPicked?.call(feeling);
     if (!mounted) return;
     setState(() {
       _justPicked = feeling;
@@ -51,8 +53,9 @@ class _FeelScreenState extends State<FeelScreen> {
                 delegate: SliverChildListDelegate([
                   Text(
                     'ColorSense',
-                    style: theme.textTheme.displaySmall
-                        ?.copyWith(fontWeight: FontWeight.w900),
+                    style: theme.textTheme.displaySmall?.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -88,10 +91,8 @@ class _FeelScreenState extends State<FeelScreen> {
                             tween: Tween(begin: 0.86, end: 1),
                             duration: const Duration(milliseconds: 320),
                             curve: Curves.easeOutBack,
-                            builder: (context, scale, child) => Transform.scale(
-                              scale: scale,
-                              child: child,
-                            ),
+                            builder: (context, scale, child) =>
+                                Transform.scale(scale: scale, child: child),
                             child: _ConfirmationCard(
                               feeling: _justPicked!,
                               onOpenStory: widget.onOpenStory,
@@ -101,8 +102,9 @@ class _FeelScreenState extends State<FeelScreen> {
                   const SizedBox(height: 22),
                   Text(
                     'Pick your colour',
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w800),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                   const SizedBox(height: 14),
                   GridView.count(
@@ -123,8 +125,9 @@ class _FeelScreenState extends State<FeelScreen> {
                   const SizedBox(height: 24),
                   Text(
                     "Today's check-ins",
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w800),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Card(
@@ -189,8 +192,9 @@ class _ConfirmationCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'You picked ${feeling.label}!',
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w800),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ],

@@ -15,7 +15,9 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: isDark ? scheme.surface : const Color(0xFFFFF8F2),
+      scaffoldBackgroundColor: isDark
+          ? scheme.surface
+          : const Color(0xFFFFF8F2),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -30,11 +32,14 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: isDark ? scheme.surfaceContainerLow : Colors.white,
         indicatorColor: scheme.primaryContainer,
-        labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
-              fontSize: 12,
-              fontWeight:
-                  states.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
-            )),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => TextStyle(
+            fontSize: 12,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
+          ),
+        ),
       ),
       cardTheme: CardThemeData(
         color: isDark ? scheme.surfaceContainerLow : Colors.white,

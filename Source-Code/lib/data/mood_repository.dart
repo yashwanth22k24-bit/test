@@ -12,8 +12,10 @@ class MoodRepository {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(storageKey) ?? const <String>[];
     return raw
-        .map((item) => MoodEntry.fromJson(
-            jsonDecode(item) as Map<String, dynamic>))
+        .map(
+          (item) =>
+              MoodEntry.fromJson(jsonDecode(item) as Map<String, dynamic>),
+        )
         .toList();
   }
 

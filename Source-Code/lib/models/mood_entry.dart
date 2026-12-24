@@ -15,16 +15,16 @@ class MoodEntry {
   final bool activityCompleted;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'id': id,
-        'feeling': feeling.name,
-        'createdAt': createdAt.toIso8601String(),
-        'activityCompleted': activityCompleted,
-      };
+    'id': id,
+    'feeling': feeling.name,
+    'createdAt': createdAt.toIso8601String(),
+    'activityCompleted': activityCompleted,
+  };
 
   factory MoodEntry.fromJson(Map<String, dynamic> json) => MoodEntry(
-        id: json['id'] as String,
-        feeling: Feeling.values.byName(json['feeling'] as String),
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        activityCompleted: json['activityCompleted'] as bool? ?? false,
-      );
+    id: json['id'] as String,
+    feeling: Feeling.values.byName(json['feeling'] as String),
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    activityCompleted: json['activityCompleted'] as bool? ?? false,
+  );
 }

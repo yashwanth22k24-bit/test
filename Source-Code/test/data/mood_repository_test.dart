@@ -34,23 +34,25 @@ void main() {
     expect(decoded.activityCompleted, isTrue);
   });
 
-  test('MoodController persists check-ins offline and marks activity done',
-      () async {
-    final repository = InMemoryMoodRepository();
-    final controller = MoodController(repository: repository);
-    await controller.load();
-    expect(controller.entries, isEmpty);
+  test(
+    'MoodController persists check-ins offline and marks activity done',
+    () async {
+      final repository = InMemoryMoodRepository();
+      final controller = MoodController(repository: repository);
+      await controller.load();
+      expect(controller.entries, isEmpty);
 
-    final entry = await controller.addEntry(Feeling.joy);
-    expect(controller.entries, hasLength(1));
-    expect(repository.stored.single.feeling, Feeling.joy);
+      final entry = await controller.addEntry(Feeling.joy);
+      expect(controller.entries, hasLength(1));
+      expect(repository.stored.single.feeling, Feeling.joy);
 
-    await controller.markActivityDone(entry.id);
-    expect(controller.entries.single.activityCompleted, isTrue);
-    expect(repository.stored.single.activityCompleted, isTrue);
+      await controller.markActivityDone(entry.id);
+      expect(controller.entries.single.activityCompleted, isTrue);
+      expect(repository.stored.single.activityCompleted, isTrue);
 
-    await controller.clearEntries();
-    expect(controller.entries, isEmpty);
-    expect(repository.stored, isEmpty);
-  });
+      await controller.clearEntries();
+      expect(controller.entries, isEmpty);
+      expect(repository.stored, isEmpty);
+    },
+  );
 }

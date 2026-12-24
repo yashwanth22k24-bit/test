@@ -17,10 +17,22 @@ class BottomNav extends StatelessWidget {
       selectedIndex: currentIndex,
       onDestinationSelected: onDestinationSelected,
       destinations: const <NavigationDestination>[
-        NavigationDestination(icon: Icon(Icons.palette_outlined), label: 'Feel'),
-        NavigationDestination(icon: Icon(Icons.auto_stories_outlined), label: 'Stories'),
-        NavigationDestination(icon: Icon(Icons.self_improvement_outlined), label: 'Calm'),
-        NavigationDestination(icon: Icon(Icons.bar_chart_outlined), label: 'Parent'),
+        NavigationDestination(
+          icon: Icon(Icons.palette_outlined),
+          label: 'Feel',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.auto_stories_outlined),
+          label: 'Stories',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.self_improvement_outlined),
+          label: 'Calm',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.bar_chart_outlined),
+          label: 'Parent',
+        ),
       ],
     );
   }

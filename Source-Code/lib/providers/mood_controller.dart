@@ -7,7 +7,7 @@ import '../models/mood_entry.dart';
 /// Holds check-in state and syncs it with the offline repository.
 class MoodController extends ChangeNotifier {
   MoodController({MoodRepository? repository})
-      : _repository = repository ?? MoodRepository();
+    : _repository = repository ?? MoodRepository();
 
   final MoodRepository _repository;
   List<MoodEntry> _entries = <MoodEntry>[];
@@ -19,8 +19,7 @@ class MoodController extends ChangeNotifier {
   String? get error => _error;
 
   static MoodController of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<MoodScope>();
+    final scope = context.dependOnInheritedWidgetOfExactType<MoodScope>();
     assert(scope != null, 'No MoodScope found in widget tree');
     return scope!.notifier!;
   }
