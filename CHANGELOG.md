@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6b2d742] - 2026-12-24 14:19:50 IST
+
+- **Progression**: `ea3d5ee` --> `4a6fcfd` --> `6b2d742`
+- **Old Commit Hash**: `ea3d5ee`
+- **New Commit Hash**: `6b2d742`
+- **Timestamp (IST)**: `2026-12-24 14:19:50 IST`
+- **Commit Message**: `test(step5): add end-to-end flow coverage and finalize README`
+
+### Progression Summary
+Added an end-to-end widget test walking Feel, animated Stories, Calm breathing, Parent summary and dark theme persistence.
+Updated Source-Code/README.md with features, offline storage keys, commands and verification status including the blocked Android toolchain.
+Final checks: flutter analyze found no issues, all 10 tests passed, and flutter build web --release --no-web-resources-cdn built build/web (42 files, 41,993,287 bytes).
+Chrome screenshots across the build: assets/screenshots/01-scaffold.png, 02-feel-picker.png, 03-animated-story.png, 04-calm-breathing.png, 05-parent-summary.png, 06-dark-mode.png.
+
+### Keylogger Report
+setup/keylogger/Windows/check.ps1 reports BUILT no, RUNNING no (klog.exe missing), LATEST 2026-12-24__09-01-33.log 3.9KB unchanged.
+The newest log predates all six milestones and contains no keystrokes from Step 5 verification.
+Verification activity in Chrome used localhost:8080 with local CanvasKit flags; no new keylogger log was generated.
+Keylogger binary and .log files stay excluded by .gitignore.
+
+---
+
 ## [ea3d5ee] - 2026-12-24 14:08:52 IST
 
 - **Progression**: `128d4f7` --> `8115764` --> `ea3d5ee`
