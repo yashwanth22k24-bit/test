@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["setup/AGENTS.md"],
+  "command": {
+    "commit": {
+      "template": "setup/COMMIT_COMMAND.md"
+    }
+  }
+}
