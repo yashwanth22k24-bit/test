@@ -44,7 +44,24 @@ class ParentScreen extends StatelessWidget {
                 'Last 7 days · saved only on this device',
                 style: theme.textTheme.titleMedium,
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Text('Appearance', style: theme.textTheme.titleMedium),
+                  const SizedBox(width: 12),
+                  for (final mode in ThemeMode.values) ...[
+                    ChoiceChip(
+                      label: Text(_label(mode)),
+                      selected: themeMode == mode,
+                      onSelected: onThemeModeChanged == null
+                          ? null
+                          : (_) => onThemeModeChanged!(mode),
+                    ),
+                    const SizedBox(width: 6),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 16),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
@@ -139,37 +156,6 @@ class ParentScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                       ],
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Appearance',
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          for (final mode in ThemeMode.values)
-                            ChoiceChip(
-                              label: Text(_label(mode)),
-                              selected: themeMode == mode,
-                              onSelected: onThemeModeChanged == null
-                                  ? null
-                                  : (_) => onThemeModeChanged!(mode),
-                            ),
-                        ],
-                      ),
                     ],
                   ),
                 ),

@@ -105,6 +105,10 @@ class MoodController extends ChangeNotifier {
     await _persist();
   }
 
+  Future<int?> loadThemeIndex() => _repository.loadThemeIndex();
+
+  Future<void> saveThemeIndex(int index) => _repository.saveThemeIndex(index);
+
   Future<void> _persist() async {
     try {
       await _repository.saveEntries(_entries);

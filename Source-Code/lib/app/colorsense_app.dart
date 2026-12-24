@@ -27,6 +27,7 @@ class _ColorSenseAppState extends State<ColorSenseApp> {
   void initState() {
     super.initState();
     _controller.load();
+    _loadThemeMode();
   }
 
   @override
@@ -37,7 +38,23 @@ class _ColorSenseAppState extends State<ColorSenseApp> {
     super.dispose();
   }
 
-  void _setThemeMode(ThemeMode mode) => setState(() => _themeMode = mode);
+  Future<void> _loadThemeMode() async {
+    try {
+      final saved = await _controller.loadThemeIndex();
+      if (!mounted || saved == null) return;
+      final mode = saved >= 0 && saved < ThemeMode.values.length
+          ? ThemeMode.values[saved]
+          : ThemeMode.system;
+      setState(() => _themeMode = mode);
+    } catch (_) {
+      // Keep system theme when preferences are unavailable.
+    }
+  }
+
+  void _setThemeMode(ThemeMode mode) {
+    setState(() => _themeMode = mode);
+    _controller.saveThemeIndex(mode.index);
+  }
 
   @override
   Widget build(BuildContext context) {

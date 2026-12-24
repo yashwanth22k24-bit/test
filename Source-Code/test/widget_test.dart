@@ -8,13 +8,22 @@ import 'package:colorsense/models/mood_entry.dart';
 import 'package:colorsense/providers/mood_controller.dart';
 
 class _FakeMoodRepository extends MoodRepository {
+  _FakeMoodRepository({this.themeIndex});
+
   List<MoodEntry> stored = <MoodEntry>[];
+  int? themeIndex;
 
   @override
   Future<List<MoodEntry>> loadEntries() async => stored;
 
   @override
   Future<void> saveEntries(List<MoodEntry> entries) async => stored = entries;
+
+  @override
+  Future<int?> loadThemeIndex() async => themeIndex;
+
+  @override
+  Future<void> saveThemeIndex(int index) async => themeIndex = index;
 }
 
 void main() {
@@ -132,5 +141,35 @@ void main() {
 
     expect(controller.entries, isNotEmpty);
     expect(find.textContaining('appeared most often'), findsOneWidget);
+  });
+
+  testWidgets('dark theme can be chosen and persisted', (
+    WidgetTester tester,
+  ) async {
+    final repository = _FakeMoodRepository(themeIndex: ThemeMode.light.index)
+      ..stored = <MoodEntry>[];
+    final controller = MoodController(repository: repository);
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(ColorSenseApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    expect(
+      Theme.of(tester.element(find.text('ColorSense'))).brightness,
+      Brightness.light,
+    );
+
+    await tester.tap(find.text('Parent').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Dark'));
+    await tester.pump();
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+
+    expect(repository.themeIndex, ThemeMode.dark.index);
+    expect(
+      Theme.of(tester.element(find.text('Dark'))).brightness,
+      Brightness.dark,
+    );
+    expect(find.text('Parent View'), findsOneWidget);
   });
 }

@@ -7,6 +7,7 @@ import '../models/mood_entry.dart';
 /// Offline-first storage for mood check-ins using SharedPreferences.
 class MoodRepository {
   static const String storageKey = 'colorsense.mood_entries.v1';
+  static const String themeKey = 'colorsense.theme_mode.v1';
 
   Future<List<MoodEntry>> loadEntries() async {
     final prefs = await SharedPreferences.getInstance();
@@ -25,5 +26,16 @@ class MoodRepository {
       storageKey,
       entries.map((entry) => jsonEncode(entry.toJson())).toList(),
     );
+  }
+
+  /// Persists the ThemeMode.index so appearance survives app restarts.
+  Future<void> saveThemeIndex(int index) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(themeKey, index);
+  }
+
+  Future<int?> loadThemeIndex() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(themeKey);
   }
 }
