@@ -106,4 +106,31 @@ void main() {
     expect(controller.entries.single.activityCompleted, isTrue);
     expect(find.textContaining('Your calm activity is saved'), findsOneWidget);
   });
+
+  testWidgets('parent tab shows weekly summary and loads sample data', (
+    WidgetTester tester,
+  ) async {
+    final controller = MoodController(repository: _FakeMoodRepository());
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(ColorSenseApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Parent').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Weekly pattern'), findsOneWidget);
+    expect(find.text('Feeling breakdown'), findsOneWidget);
+    expect(
+      find.textContaining('No check-ins in the last 7 days'),
+      findsOneWidget,
+    );
+
+    await tester.ensureVisible(find.text('Load sample week'));
+    await tester.pump();
+    await tester.tap(find.text('Load sample week'));
+    await tester.pumpAndSettle();
+
+    expect(controller.entries, isNotEmpty);
+    expect(find.textContaining('appeared most often'), findsOneWidget);
+  });
 }
