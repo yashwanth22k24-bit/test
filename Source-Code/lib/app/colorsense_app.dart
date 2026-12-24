@@ -1,21 +1,111 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../providers/mood_controller.dart';
+import '../screens/calm_screen.dart';
+import '../screens/feel_screen.dart';
+import '../screens/parent_screen.dart';
+import '../screens/story_screen.dart';
 import '../theme/app_theme.dart';
+import '../widgets/bottom_nav.dart';
 
-/// Root widget for ColorSense. Screens and navigation are added in M1-M5.
-class ColorSenseApp extends StatelessWidget {
-  const ColorSenseApp({super.key});
+/// Root widget for ColorSense: owns offline mood state, theme mode and navigation.
+class ColorSenseApp extends StatefulWidget {
+  const ColorSenseApp({super.key, this.controller});
+
+  final MoodController? controller;
+
+  @override
+  State<ColorSenseApp> createState() => _ColorSenseAppState();
+}
+
+class _ColorSenseAppState extends State<ColorSenseApp> {
+  late final MoodController _controller =
+      widget.controller ?? MoodController();
+  ThemeMode _themeMode = ThemeMode.system;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.load();
+  }
+
+  @override
+  void dispose() {
+    if (widget.controller == null) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void _setThemeMode(ThemeMode mode) => setState(() => _themeMode = mode);
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ColorSense',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: const Scaffold(
-        body: Center(child: Text('ColorSense')),
+    return MoodScope(
+      controller: _controller,
+      child: MaterialApp(
+        title: 'ColorSense',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: _themeMode,
+        home: ColorSenseShell(
+          themeMode: _themeMode,
+          onThemeModeChanged: _setThemeMode,
+        ),
       ),
+    );
+  }
+}
+
+/// Bottom-navigation shell hosting the four child and parent screens.
+class ColorSenseShell extends StatefulWidget {
+  const ColorSenseShell({
+    super.key,
+    required this.themeMode,
+    required this.onThemeModeChanged,
+  });
+
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
+
+  @override
+  State<ColorSenseShell> createState() => _ColorSenseShellState();
+}
+
+class _ColorSenseShellState extends State<ColorSenseShell> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final screens = <Widget>[
+      const FeelScreen(),
+      const StoryScreen(),
+      const CalmScreen(),
+      ParentScreen(
+        themeMode: widget.themeMode,
+        onThemeModeChanged: widget.onThemeModeChanged,
+      ),
+    ];
+
+    return ListenableBuilder(
+      listenable: MoodController.of(context),
+      builder: (context, _) {
+        return Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: IndexedStack(index: _index, children: screens),
+              ),
+            ),
+          ),
+          bottomNavigationBar: BottomNav(
+            currentIndex: _index,
+            onDestinationSelected: (index) => setState(() => _index = index),
+          ),
+        );
+      },
     );
   }
 }
