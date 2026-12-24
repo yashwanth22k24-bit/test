@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:colorsense/app/colorsense_app.dart';
 import 'package:colorsense/data/mood_repository.dart';
+import 'package:colorsense/models/feeling.dart';
 import 'package:colorsense/models/mood_entry.dart';
 import 'package:colorsense/providers/mood_controller.dart';
 
@@ -72,5 +73,37 @@ void main() {
     await tester.pump(const Duration(milliseconds: 450));
     expect(find.text('A gentle idea'), findsOneWidget);
     expect(find.text('Try a calm activity'), findsOneWidget);
+  });
+
+  testWidgets('calm breathing activity can be started and saved', (
+    WidgetTester tester,
+  ) async {
+    final controller = MoodController(repository: _FakeMoodRepository());
+    addTearDown(controller.dispose);
+    await controller.addEntry(Feeling.anger);
+    await tester.pumpWidget(ColorSenseApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Calm').last);
+    await tester.pump(const Duration(milliseconds: 450));
+
+    expect(find.text('Calm Corner'), findsOneWidget);
+    expect(find.text('Balloon breathing'), findsOneWidget);
+    expect(find.text('Ready when you are'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Start breathing'));
+    await tester.pump();
+    await tester.tap(find.text('Start breathing'));
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Breathe in…'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('I did it!'));
+    await tester.pump();
+    await tester.tap(find.text('I did it!'));
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    expect(controller.entries.single.activityCompleted, isTrue);
+    expect(find.textContaining('Your calm activity is saved'), findsOneWidget);
   });
 }
