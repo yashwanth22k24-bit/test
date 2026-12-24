@@ -76,10 +76,12 @@ class ColorSenseShell extends StatefulWidget {
 class _ColorSenseShellState extends State<ColorSenseShell> {
   int _index = 0;
 
+  void _openStories() => setState(() => _index = 1);
+
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      const FeelScreen(),
+      FeelScreen(onOpenStory: _openStories),
       const StoryScreen(),
       const CalmScreen(),
       ParentScreen(
