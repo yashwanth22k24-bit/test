@@ -4,6 +4,21 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [02d8e44] - 2026-12-24 09:44:15 IST
+
+- **Progression**: `394c0f3` --> `02d8e44`
+- **Old Commit Hash**: `394c0f3`
+- **New Commit Hash**: `02d8e44`
+- **Timestamp (IST)**: `2026-12-24 09:44:15 IST`
+- **Commit Message**: `chore(template): add baseline template files`
+
+### Progression Summary
+Added the baseline Common-Template project files directly to the repository root without its nested .git directory.
+Included .gitignore, CHANGELOG.md, PROMPT.md, opencode.json, Source-Code/, apk/, assets/, and the setup/ commit-agent wiring.
+Excluded Common-Template/, duplicate root opencode, existing outer README.md, and all setup/keylogger/ files per user instructions.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
