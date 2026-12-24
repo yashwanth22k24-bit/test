@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [128d4f7] - 2026-12-24 13:15:13 IST
+
+- **Progression**: `19cd426` --> `47edf5d` --> `128d4f7`
+- **Old Commit Hash**: `19cd426`
+- **New Commit Hash**: `128d4f7`
+- **Timestamp (IST)**: `2026-12-24 13:15:13 IST`
+- **Commit Message**: `feat(m5): add parent weekly emotional summary and charts`
+
+### Progression Summary
+Added WeeklySummary to aggregate the last 7 days of check-ins, dominant feeling and calm-activity completion rate.
+Rebuilt the Parent tab with weekly stat tiles, a plain-language insight, coloured feeling bars and an appearance selector.
+Added unit and widget tests for weekly aggregation and sample-week loading; flutter analyze found no issues and all 8 tests passed.
+Captured assets/screenshots/05-parent-summary.png in Chrome showing the loaded sample week and all four feeling bars.
+
+### Keylogger Report
+Newest log setup/keylogger/Windows/logs/2026-12-24__09-01-33.log is unchanged; no newer log was written during M5.
+It covers earlier prompt drafting and checkpoint replies rather than this milestone's code.
+Parent screen interaction in Chrome used mouse clicks on the Parent tab and Load sample week button at localhost:8080.
+Keylogger binary and .log files stay excluded by .gitignore.
+
+---
+
 ## [19cd426] - 2026-12-24 13:06:52 IST
 
 - **Progression**: `ebca387` --> `ca35be9` --> `19cd426`
