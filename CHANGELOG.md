@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ea3d5ee] - 2026-12-24 14:08:52 IST
+
+- **Progression**: `128d4f7` --> `8115764` --> `ea3d5ee`
+- **Old Commit Hash**: `128d4f7`
+- **New Commit Hash**: `ea3d5ee`
+- **Timestamp (IST)**: `2026-12-24 14:08:52 IST`
+- **Commit Message**: `feat(m6): add persisted light/dark theme toggle`
+
+### Progression Summary
+Added System/Light/Dark theme persistence in MoodRepository and MoodController, restoring the saved ThemeMode on startup.
+Moved the Appearance theme chips to the top of the Parent View for quick switching between Material 3 light and dark palettes.
+Added a widget test covering dark theme selection and persistence; flutter analyze found no issues and all 9 tests passed.
+Captured assets/screenshots/06-dark-mode.png in Chrome after switching from light to dark, with the dark preference saved locally.
+
+### Keylogger Report
+Newest log setup/keylogger/Windows/logs/2026-12-24__09-01-33.log is unchanged; no newer log was written during M6.
+It covers earlier prompt drafting and checkpoint replies rather than this milestone's code.
+Appearance interaction in Chrome used mouse clicks on the Parent tab, Light/Dark chips and Load sample week at localhost:8080.
+Keylogger binary and .log files stay excluded by .gitignore.
+
+---
+
 ## [128d4f7] - 2026-12-24 13:15:13 IST
 
 - **Progression**: `19cd426` --> `47edf5d` --> `128d4f7`
