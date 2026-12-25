@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../data/weekly_summary.dart';
 import '../models/feeling.dart';
 import '../providers/mood_controller.dart';
+import '../providers/motion_controller.dart';
+import '../providers/progress_controller.dart';
 
 /// Weekly emotional-pattern summary and settings for parents.
 class ParentScreen extends StatelessWidget {
@@ -19,9 +21,10 @@ class ParentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final controller = MoodController.of(context);
+    final motion = MotionController.of(context);
 
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge([controller, motion]),
       builder: (context, _) {
         final summary = WeeklySummary.fromEntries(controller.entries);
         final maxCount = summary.counts.values.isEmpty
@@ -61,7 +64,17 @@ class ParentScreen extends StatelessWidget {
                   ],
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Reduced motion'),
+                subtitle: const Text(
+                  'Keeps animations still across stories, buddy and calm breathing.',
+                ),
+                value: motion.reducedMotion,
+                onChanged: motion.setReducedMotion,
+              ),
+              const SizedBox(height: 12),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
@@ -177,6 +190,8 @@ class ParentScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 18),
+              const _AdultGateSection(),
             ],
           ),
         );
@@ -189,6 +204,178 @@ class ParentScreen extends StatelessWidget {
     ThemeMode.light => 'Light',
     ThemeMode.dark => 'Dark',
   };
+}
+
+/// Simple grown-up check before showing parent/teacher guidance and
+/// on-device data controls (Prompt 21). Not a security boundary — just a
+/// friendly pause so children do not accidentally erase their own data.
+class _AdultGateSection extends StatefulWidget {
+  const _AdultGateSection();
+
+  @override
+  State<_AdultGateSection> createState() => _AdultGateSectionState();
+}
+
+class _AdultGateSectionState extends State<_AdultGateSection> {
+  bool _unlocked = false;
+  final TextEditingController _answer = TextEditingController();
+  String? _error;
+
+  static const int _a = 4;
+  static const int _b = 3;
+
+  @override
+  void dispose() {
+    _answer.dispose();
+    super.dispose();
+  }
+
+  Future<void> _askGate() async {
+    _answer.clear();
+    _error = null;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('For grown-ups'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('A quick check before opening the adult guide:'),
+            const SizedBox(height: 10),
+            Text(
+              'What is $_a + $_b?',
+              style: Theme.of(dialogContext).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _answer,
+              keyboardType: TextInputType.number,
+              autofocus: true,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Answer',
+              ),
+              onSubmitted: (_) => Navigator.of(dialogContext).pop(
+                _answer.text.trim() == '${_a + _b}',
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              Text(_error!, style: const TextStyle(color: Colors.red)),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(
+              _answer.text.trim() == '${_a + _b}',
+            ),
+            child: const Text('Continue'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (ok == true) {
+      setState(() => _unlocked = true);
+    } else if (ok == false && _answer.text.trim().isNotEmpty) {
+      setState(() => _error = 'That was not quite right. Try again!');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final progress = ProgressController.of(context);
+    final mood = MoodController.of(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: _unlocked
+            ? ListenableBuilder(
+                listenable: Listenable.merge([progress, mood]),
+                builder: (context, _) {
+                  final snapshot = progress.snapshot;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Parent & teacher guide',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'ColorSense helps children name feelings, try gentle '
+                        'breathing and explore short stories. It is an '
+                        'educational tool, not a diagnostic or clinical '
+                        'assessment. If a child seems upset for a long time, '
+                        'talk with a trusted adult or qualified professional.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'On this device: ${snapshot.stars} stars earned, '
+                        '${snapshot.completedStories.length} stories finished, '
+                        '${snapshot.calmCompletions} calm activities, '
+                        '${mood.entries.length} check-ins.',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'No names, accounts, analytics or network uploads are '
+                        'collected. Journal entries and paintings stay on this '
+                        'device and can be deleted by the child at any time.',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: mood.clearEntries,
+                        icon: const Icon(Icons.delete_forever_outlined),
+                        label: const Text('Erase check-in history'),
+                      ),
+                    ],
+                  );
+                },
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'For parents & teachers',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Open the adult guide for non-diagnostic guidance and '
+                    'device-only data controls.',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  if (_error != null) ...[
+                    const SizedBox(height: 6),
+                    Text(_error!, style: const TextStyle(color: Colors.red)),
+                  ],
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: _askGate,
+                    icon: const Icon(Icons.lock_open_outlined),
+                    label: const Text('Open adult guide'),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
 }
 
 class _StatTile extends StatelessWidget {

@@ -2,18 +2,21 @@
 
 An emotional-literacy app for young children that uses colours and short animated stories to teach feelings like joy, anger, fear and sadness. Kids pick a colour for how they feel, learn ways to handle it, and parents receive weekly summaries of the child's emotional patterns.
 
-Package id: `com.example.colorsense` · Flutter 3.50.4 / Dart 3.14.4 · Material 3 light and dark.
+Package id: `com.example.colorsense` · Version `1.0.0+1` · Flutter `3.50.4` / Dart `3.14.4` · Material 3 light and dark.
 
-## Screens
+## Screens & Features
 
-| Tab | What it does |
+| Area | What it does |
 | --- | --- |
-| **Feel** | Four large colour bubbles (Joy, Anger, Fear, Sadness); picking one logs an offline check-in. |
-| **Stories** | Three-scene animated tale plus a coping tip matched to the chosen feeling. |
-| **Calm** | Guided balloon breathing loop, breath counter and "I did it!" completion tracking. |
-| **Parent** | Last-7-day emotional pattern, coloured feeling breakdown, calm-activity rate, sample week loader, clear data, and System/Light/Dark appearance selector. |
+| **Feel** | Four large colour bubbles (Joy, Anger, Fear, Sadness), today's check-ins, **Color Buddy** banner, featured story, daily challenge, 8 emotion characters, rule-based recommendations, and links to games, painting, journal, and **My Rewards**. |
+| **Stories** | Three-scene animated tales with coping tips, plus a **Story Library** (10 branching stories) and **Story Player** with explicit `"Video file missing"` / `"Narration audio missing"` fallbacks (asset-free baseline). |
+| **Calm** | Guided **Balloon**, **Flower**, and **Starry** breathing loops, breath counter, completion tracking, and reduced-motion support. |
+| **Games & Quiz** | **Match the Feeling**, **Colour Sorter**, **Feeling Memory**, **Emotion Detective** (no camera), and **Feelings Quiz**. |
+| **Create & Reflect** | **Painting Studio** (normalized vector strokes) and **Daily Journal** (local only). |
+| **Rewards & Buddy** | Local stars and badges (**My Rewards**) plus **Dress up Color Buddy** customization. |
+| **Parent** | Last-7-day emotional pattern, coloured feeling breakdown, calm-activity rate, sample week loader, clear data, **System / Light / Dark** appearance selector, **Reduced motion** toggle, and adult-check guide. |
 
-All data is stored offline on the device with `shared_preferences` (`colorsense.mood_entries.v1` and `colorsense.theme_mode.v1`). No login, account or network calls are required at runtime.
+All data is stored offline on the device with `shared_preferences` (`colorsense.mood_entries.v1`, `colorsense.theme_mode.v1`, `colorsense.progress.v1`, `colorsense.journal.v1`, `colorsense.motion.v1`, and `colorsense.paintings.v1`). No login, account, camera, or network calls are required at runtime.
 
 ## Commands
 
@@ -31,11 +34,11 @@ flutter build appbundle --release
 
 `--no-web-resources-cdn` serves CanvasKit from the local Flutter SDK cache so Chrome runs offline.
 
-## Verification status
+## Verification Status
 
-- `flutter analyze`: no issues.
-- `flutter test`: 10 tests passing, including an end-to-end child-to-parent flow.
-- `flutter build web --release --no-web-resources-cdn`: succeeded (`build/web`, 42 files, ~40 MB).
-- Android release builds (`apk`, `appbundle`) require a complete Android SDK (cmdline-tools/platforms) and access to download the Gradle distribution; this environment reported `cmdline-tools component is missing` and Gradle wrapper download timeouts, so no APK/AAB was produced here.
+- `flutter analyze`: **No issues found**
+- `flutter test`: **25 / 25 tests passing** (including end-to-end flow, branching stories, journal/painting, games/buddy, and navigation/wiring tests)
+- `flutter build web --release --no-web-resources-cdn`: **Succeeded** (`build/web`)
+- Android release builds (`apk`, `appbundle`): **Pending** — Android SDK (`build-tools 36.0.0`, `cmake 3.22.1`, `cmdline-tools latest`, `platforms android-35/36`) and JDK 17 are installed, but `ndk;28.2.13676358` is currently incomplete (missing `build\cmake\android.toolchain.cmake`), which blocks `:jni:configureCMakeRelWithDebInfo[arm64-v8a]` (pulled in by `shared_preferences_android: 2.5.5` → `jni: 1.3.0`).
 
 Development screenshots are in `../assets/screenshots/`.

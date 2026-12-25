@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/stories.dart';
 import '../models/feeling.dart';
+import '../providers/motion_controller.dart';
 import '../widgets/animated_scene.dart';
 
 /// Three-scene animated story player with a coping tip for each feeling.
@@ -11,11 +12,13 @@ class StoryScreen extends StatefulWidget {
     this.feeling = Feeling.joy,
     this.onFeelingChanged,
     this.onOpenCalm,
+    this.onOpenLibrary,
   });
 
   final Feeling feeling;
   final ValueChanged<Feeling>? onFeelingChanged;
   final VoidCallback? onOpenCalm;
+  final VoidCallback? onOpenLibrary;
 
   @override
   State<StoryScreen> createState() => _StoryScreenState();
@@ -48,6 +51,7 @@ class _StoryScreenState extends State<StoryScreen> {
     final theme = Theme.of(context);
     final story = stories[widget.feeling]!;
     final scene = story.scenes[_scene];
+    final reducedMotion = MotionController.of(context).reducedMotion;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
@@ -122,7 +126,9 @@ class _StoryScreenState extends State<StoryScreen> {
               child: Column(
                 children: [
                   AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 360),
+                    duration: reducedMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 360),
                     transitionBuilder: (child, animation) => FadeTransition(
                       opacity: animation,
                       child: ScaleTransition(scale: animation, child: child),
@@ -131,6 +137,7 @@ class _StoryScreenState extends State<StoryScreen> {
                       key: ValueKey('${widget.feeling.name}-$_scene'),
                       feeling: widget.feeling,
                       emoji: scene.emoji,
+                      reducedMotion: reducedMotion,
                     ),
                   ),
                   Text(
@@ -170,7 +177,7 @@ class _StoryScreenState extends State<StoryScreen> {
                   children: [
                     Row(
                       children: [
-                        const Text('💡', style: TextStyle(fontSize: 30)),
+                        const Text('??', style: TextStyle(fontSize: 30)),
                         const SizedBox(width: 10),
                         Text(
                           'A gentle idea',
@@ -206,6 +213,14 @@ class _StoryScreenState extends State<StoryScreen> {
                   label: const Text('Read again'),
                 ),
               ],
+            ),
+          ],
+          if (widget.onOpenLibrary != null) ...[
+            const SizedBox(height: 24),
+            OutlinedButton.icon(
+              onPressed: widget.onOpenLibrary,
+              icon: const Icon(Icons.library_books_outlined),
+              label: const Text('Explore story library'),
             ),
           ],
         ],

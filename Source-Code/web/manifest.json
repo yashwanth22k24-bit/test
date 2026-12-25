@@ -1,11 +1,11 @@
 {
-    "name": "colorsense",
-    "short_name": "colorsense",
+    "name": "ColorSense",
+    "short_name": "ColorSense",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "ColorSense: an emotional-literacy app for young children using colours and animated stories.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

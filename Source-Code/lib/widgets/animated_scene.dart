@@ -12,12 +12,14 @@ class AnimatedScene extends StatefulWidget {
     required this.emoji,
     this.height = 220,
     this.playing = true,
+    this.reducedMotion = false,
   });
 
   final Feeling feeling;
   final String emoji;
   final double height;
   final bool playing;
+  final bool reducedMotion;
 
   @override
   State<AnimatedScene> createState() => _AnimatedSceneState();
@@ -33,7 +35,7 @@ class _AnimatedSceneState extends State<AnimatedScene>
   @override
   void initState() {
     super.initState();
-    if (widget.playing) {
+    if (widget.playing && !widget.reducedMotion) {
       _controller.repeat(reverse: true);
     } else {
       _controller.value = 0.5;
@@ -43,11 +45,13 @@ class _AnimatedSceneState extends State<AnimatedScene>
   @override
   void didUpdateWidget(AnimatedScene oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.playing != oldWidget.playing) {
-      if (widget.playing) {
+    if (widget.playing != oldWidget.playing ||
+        widget.reducedMotion != oldWidget.reducedMotion) {
+      if (widget.playing && !widget.reducedMotion) {
         _controller.repeat(reverse: true);
       } else {
         _controller.stop();
+        _controller.value = 0.5;
       }
     }
   }
